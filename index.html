@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>码途拾遗 - 信息技术个人成长博客</title>
+    <style>
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Arial', sans-serif;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 60px; /* 适配固定导航栏 */
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏样式 */
+        .header {
+            background-color: #2c3e50;
+            color: #fff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            display: flex;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #3498db;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* 横幅样式 */
+        .banner {
+            background-color: #3498db;
+            color: #fff;
+            text-align: center;
+            padding: 80px 0 50px;
+            margin-bottom: 40px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 主体内容样式 */
+        .main {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 50px;
+        }
+
+        .article-list {
+            width: 72%;
+        }
+
+        .sidebar {
+            width: 26%;
+        }
+
+        .section-title {
+            font-size: 22px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        /* 文章卡片样式 */
+        .article-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .article-title {
+            font-size: 20px;
+            margin-bottom: 12px;
+            color: #2c3e50;
+        }
+
+        .article-title a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+
+        .article-meta {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .article-excerpt {
+            margin-bottom: 20px;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        .code-block {
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            padding: 18px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-left: 3px solid #3498db;
+        }
+
+        .read-more {
+            display: inline-block;
+            color: #3498db;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .read-more:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* 评论区样式 */
+        .comment-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .comment-title {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+
+        .comment-item {
+            background-color: #fafafa;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .comment-author {
+            font-weight: bold;
+            font-size: 14px;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        .comment-content {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .comment-form {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .comment-input:focus {
+            border-color: #3498db;
+        }
+
+        .comment-btn {
+            padding: 0 20px;
+            background-color: #3498db;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .comment-btn:hover {
+            background-color: #2980b9;
+        }
+
+        /* 侧边栏样式 */
+        .sidebar-card {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #2c3e50;
+        }
+
+        .profile-info {
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #3498db;
+            margin: 0 auto 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .profile-desc {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag-item {
+            padding: 5px 12px;
+            background-color: #f1f5f9;
+            color: #3498db;
+            border-radius: 20px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tag-item:hover {
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        .blog-stats {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .blog-stats li {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+        }
+
+        .blog-stats li span:last-child {
+            color: #3498db;
+            font-weight: 500;
+        }
+
+        .friend-link a {
+            display: block;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        .friend-link a:hover {
+            color: #3498db;
+            padding-left: 5px;
+        }
+
+        /* 留言板样式 */
+        .message-board {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            padding: 25px;
+            margin-bottom: 50px;
+        }
+
+        .message-form {
+            margin-top: 20px;
+        }
+
+        .message-input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 120px;
+            transition: border-color 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .message-input:focus {
+            border-color: #3498db;
+        }
+
+        .message-btn {
+            padding: 12px 30px;
+            background-color: #2c3e50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            font-size: 16px;
+        }
+
+        .message-btn:hover {
+            background-color: #34495e;
+        }
+
+        /* 页脚样式 */
+        .footer {
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 20px;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .footer p:last-child {
+            margin-bottom: 0;
+            opacity: 0.7;
+        }
+
+        /* 响应式适配（移动端） */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background-color: #2c3e50;
+                padding: 20px;
+                box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu li {
+                margin: 12px 0;
+                padding: 5px 0;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .main {
+                flex-direction: column;
+            }
+
+            .article-list, .sidebar {
+                width: 100%;
+            }
+
+            .sidebar {
+                margin-top: 30px;
+            }
+
+            .banner h1 {
+                font-size: 28px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+
+            .comment-form {
+                flex-direction: column;
+            }
+
+            .comment-btn {
+                padding: 10px 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <div class="container">
+            <div class="nav">
+                <div class="logo">码途拾遗</div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home">首页</a></li>
+                    <li><a href="#articles">技术文章</a></li>
+                    <li><a href="#columns">专栏合集</a></li>
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#message">留言板</a></li>
+                </ul>
+                <div class="mobile-menu-btn" id="mobileMenuBtn">☰</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 横幅 -->
+    <section class="banner" id="home">
+        </style>
+        <div class="container">
+            <h1>深耕信息技术，记录成长点滴</h1>
+            <p>聚焦Python、数据结构、Web开发，分享学习路上的坑与悟，助力同路人少走弯路</p>
+        </div>
+    </section>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <div class="main">
+            <!-- 文章列表 -->
+            <section class="article-list" id="articles">
+                <h2 class="section-title">最新技术文章</h2>
+
+                <!-- 文章1：Python列表推导式 -->
+                <article class="article-card">
+                    <h3 class="article-title"><a href="#">【Python基础】一篇搞懂列表推导式，告别繁琐循环</a></h3>
+                    <div class="article-meta">
+                        <span>发布时间：2025-12-28</span>
+                        <span>标签：Python基础、列表推导式</span>
+                        <span>阅读量：328</span>
+                    </div>
+                    <p class="article-excerpt">初学Python时，我总用多层for循环处理列表，代码又长又容易出错。直到接触了列表推导式，才发现原来一行代码就能搞定！这篇文章从基础语法、进阶用法、与普通循环的对比三个方面，带你彻底吃透列表推导式，附上实战案例和避坑指南～</p>
+                    <div class="code-block">
+# 普通循环实现：生成1-10偶数的平方列表
+result = []
+for i in range(1, 11):
+    if i % 2 == 0:
+        result.append(i**2)
+
+# 列表推导式实现：一行搞定
+result = [i**2 for i in range(1, 11) if i % 2 == 0]
+                    </div>
+                    <a href="#" class="read-more">阅读全文 →</a>
+
+                    <!-- 评论区 -->
+                    <div class="comment-section">
+                        <h4 class="comment-title">评论区（2）</h4>
+                        <div class="comment-item">
+                            <div class="comment-author">萌新一枚</div>
+                            <div class="comment-content">太有用了！之前一直看不懂推导式，现在终于明白了！</div>
+                        </div>
+                        <div class="comment-item">
+                            <div class="comment-author">博主回复</div>
+                            <div class="comment-content">感谢支持！一起夯实基础，慢慢进阶～</div>
+                        </div>
+                        <form class="comment-form">
+                            <input type="text" class="comment-input" placeholder="写下你的想法...">
+                            <button type="button" class="comment-btn">提交评论</button>
+                        </form>
+                    </div>
+                </article>
+
+                <!-- 文章2：Django项目部署踩坑 -->
+                <article class="article-card">
+                    <h3 class="article-title"><a href="#">【踩坑记录】第一次部署Django项目，我踩了这5个坑</a></h3>
+                    <div class="article-meta">
+                        <span>发布时间：2025-12-20</span>
+                        <span>标签：Django、项目部署、服务器配置</span>
+                        <span>阅读量：276</span>
+                    </div>
+                    <p class="article-excerpt">跟着教程敲完Django博客项目后，本以为部署到服务器是"临门一脚"，结果接连踩坑：静态文件加载失败、数据库连接超时、端口被占用、防火墙未开放、域名解析异常... 这篇文章把每个坑的出现场景、排查过程和最终解决方案都整理得明明白白，帮你少走弯路！</p>
+                    <div class="code-block">
+# 部署前核心配置（settings.py）
+DEBUG = False
+ALLOWED_HOSTS = ['你的域名', '服务器IP']  # 允许访问的主机
+
+# 静态文件配置
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')  # 收集静态文件的目录
+                    </div>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </article>
+
+                <!-- 文章3：冒泡排序优化 -->
+                <article class="article-card">
+                    <h3 class="article-title"><a href="#">【算法入门】冒泡排序的原理与Python优化实现</a></h3>
+                    <div class="article-meta">
+                        <span>发布时间：2025-12-10</span>
+                        <span>标签：算法、冒泡排序、时间复杂度</span>
+                        <span>阅读量：215</span>
+                    </div>
+                    <p class="article-excerpt">冒泡排序作为算法入门的经典排序算法，原理简单但细节藏坑。本文用图解方式拆解"相邻元素比较交换"的核心逻辑，分别实现基础版和优化版（添加有序标记）代码，最后详细分析时间复杂度与空间复杂度，帮你从"会写"到"懂原理"。</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </article>
+            </section>
+
+            <!-- 侧边栏 -->
+            <aside class="sidebar">
+                <!-- 个人资料 -->
+                <div class="sidebar-card" id="about">
+                    <h3 class="sidebar-title">关于博主</h3>
+                    <div class="profile-info">
+                        <img src="C:\Users\杨宇\Desktop\WEB前端\.vscode\js\29c17c9190ebe989638b05a605bb2a95.jpg" alt="" width="100" height="100">
+                        <h4>杨宇</h4>
+                        <p class="profile-desc">信息安全职业技术应用专业大一学生，专注Python与Web开发学习，记录技术成长点滴，希望能帮助更多萌新少走弯路。</p>
+                    </div>
+                </div>
+
+                <!-- 博客统计 -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">博客统计</h3>
+                    <ul class="blog-stats">
+                        <li><span>总文章数</span><span>12 篇</span></li>
+                        <li><span>总阅读量</span><span>2.3k+</span></li>
+                        <li><span>最后更新</span><span>2025-12-28</span></li>
+                    </ul>
+                </div>
+
+                <!-- 热门标签 -->
+                <div class="sidebar-card" id="columns">
+                    <h3 class="sidebar-title">热门标签</h3>
+                    <div class="tag-list">
+                        <div class="tag-item">Python基础</div>
+                        <div class="tag-item">Django</div>
+                        <div class="tag-item">数据结构</div>
+                        <div class="tag-item">算法</div>
+                        <div class="tag-item">Web开发</div>
+                        <div class="tag-item">项目部署</div>
+                        <div class="tag-item">Git</div>
+                    </div>
+                </div>
+
+                <!-- 友情链接 -->
+                <div class="sidebar-card">
+                    <h3 class="sidebar-title">友情链接</h3>
+                    <div class="friend-link">
+                        <a href="https://www.runoob.com/" target="_blank">菜鸟教程</a>
+                        <a href="https://docs.python.org/zh-cn/3/" target="_blank">Python官方文档</a>
+                        <a href="https://docs.djangoproject.com/zh-hans/" target="_blank">Django官方文档</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <!-- 留言板 -->
+        <section class="message-board" id="message">
+            <h2 class="section-title">留言板</h2>
+            <p>欢迎留下你的问题、建议或学习经验，一起交流成长～</p>
+            <form class="message-form">
+                <textarea class="message-input" placeholder="请输入你的留言..."></textarea>
+                <button type="button" class="message-btn">提交留言</button>
+            </form>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 码途拾遗 - 信息技术学习博客 版权所有</p>
+            <p>专注技术成长，与你一同前行</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 交互功能 -->
+    <script>
+        // 移动端菜单切换
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navMenu.style.display = navMenu.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // 点击导航链接关闭移动端菜单
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    navMenu.style.display = 'none';
+                }
+            });
+        });
+
+        // 页面滚动时导航栏阴影优化
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 8px rgba(0,0,0,0.15)';
+            } else {
+                header.style.boxShadow = '0 2px 5px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // 评论提交功能
+        const commentBtns = document.querySelectorAll('.comment-btn');
+        commentBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('.comment-input');
+                const content = input.value.trim();
+                if (content) {
+                    const commentSection = this.closest('.comment-section');
+                    const commentContainer = commentSection.querySelector('.comment-item').parentNode;
+                    
+                    const newComment = document.createElement('div');
+                    newComment.className = 'comment-item';
+                    newComment.innerHTML = `
+                        <div class="comment-author">访客</div>
+                        <div class="comment-content">${content}</div>
+                    `;
+                    
+                    // 插入到评论列表末尾（提交按钮上方）
+                    commentContainer.insertBefore(newComment, commentContainer.lastElementChild);
+                    input.value = '';
+                    alert('评论提交成功！');
+                } else {
+                    alert('请输入评论内容～');
+                }
+            });
+        });
+
+        // 留言提交功能
+        const messageBtn = document.querySelector('.message-btn');
+        messageBtn.addEventListener('click', function() {
+            const input = document.querySelector('.message-input');
+            const content = input.value.trim();
+            if (content) {
+                alert('留言提交成功！感谢你的反馈～');
+                input.value = '';
+            } else {
+                alert('请输入留言内容～');
+            }
+        });
+    </script>
+</body>
+</html>
